@@ -1,0 +1,38 @@
+@using CyberClubMenu.Api.Pages
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper *, Microsoft.AspNetCore.Mvc.RazorPages
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="NetLounge — компьютерный клуб в Озёрах: мощное железо, бар и игровые пакеты." />
+    <title>@ViewData["Title"] — NetLounge</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar__inner">
+            <a class="brand" href="#top" aria-label="NetLounge — наверх">
+                <span class="brand__dot"></span>
+                <span>Net<span class="brand__accent">Lounge</span></span>
+            </a>
+            <nav class="topbar__nav" aria-label="Основная навигация">
+                <a href="/#menu">Меню</a>
+                <a href="/#about">О клубе</a>
+                <a href="/#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    @RenderBody()
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <span>NetLounge · Озёры</span>
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

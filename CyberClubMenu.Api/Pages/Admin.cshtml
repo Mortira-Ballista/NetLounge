@@ -1,0 +1,115 @@
+@page
+@model CyberClubMenu.Api.Pages.AdminModel
+@{
+    ViewData["Title"] = "Управление";
+}
+
+<section class="admin-page">
+    <div class="container">
+        <div class="section__head admin-page__head">
+            <div>
+                <span class="section__label">Служебный раздел</span>
+                <h1>Управление меню</h1>
+            </div>
+            <a class="btn" href="/swagger" target="_blank" rel="noopener">API / Swagger</a>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert alert--ok">@Model.Message</div>
+        }
+        @if (!string.IsNullOrEmpty(Model.Error))
+        {
+            <div class="alert alert--error">@Model.Error</div>
+        }
+
+        <div class="admin-card">
+            <h2>Добавить категорию</h2>
+            <form method="post" asp-page-handler="CreateCategory">
+                <input type="text" name="name" placeholder="Название категории" aria-label="Название категории"
+                       required minlength="2" maxlength="100" />
+                <input type="text" name="description" placeholder="Описание (необязательно)" aria-label="Описание категории"
+                       maxlength="500" />
+                <button type="submit" class="btn btn--primary">Добавить</button>
+            </form>
+        </div>
+
+        <div class="admin-card">
+            <h2>Добавить товар</h2>
+            <form method="post" asp-page-handler="CreateProduct">
+                <input type="text" name="name" placeholder="Название товара" aria-label="Название товара"
+                       required minlength="2" maxlength="100" />
+                <input type="text" name="description" placeholder="Описание товара" aria-label="Описание товара"
+                       required maxlength="500" />
+                <input type="number" name="price" placeholder="Цена, ₽" aria-label="Цена"
+                       step="0.01" min="0.01" required />
+                <select name="categoryId" aria-label="Категория" required>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category.Id">@category.Name</option>
+                    }
+                </select>
+                <button type="submit" class="btn btn--primary">Добавить</button>
+            </form>
+        </div>
+
+        <div class="admin-tables">
+            <div class="admin-card">
+                <h2>Категории (@Model.Categories.Count)</h2>
+                <table>
+                    <thead>
+                        <tr><th>#</th><th>Название</th><th>Товаров</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var category in Model.Categories)
+                        {
+                            <tr>
+                                <td>@category.Id</td>
+                                <td>@category.Name</td>
+                                <td>@category.ProductsCount</td>
+                                <td class="table-action">
+                                    <form method="post" asp-page-handler="DeleteCategory">
+                                        <input type="hidden" name="id" value="@category.Id" />
+                                        <button type="submit" class="btn btn--danger btn--sm"
+                                                title="Удалить категорию">Удалить</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-card">
+                <h2>Товары (@Model.Products.Count)</h2>
+                <table>
+                    <thead>
+                        <tr><th>#</th><th>Название</th><th>Цена</th><th>Категория</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in Model.Products)
+                        {
+                            <tr>
+                                <td>@product.Id</td>
+                                <td>@product.Name</td>
+                                <td>@product.Price.ToString("0.##") ₽</td>
+                                <td>@product.CategoryName</td>
+                                <td class="table-action">
+                                    <form method="post" asp-page-handler="DeleteProduct">
+                                        <input type="hidden" name="id" value="@product.Id" />
+                                        <button type="submit" class="btn btn--danger btn--sm"
+                                                title="Удалить товар">Удалить</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <p class="admin-note">
+            <a href="/">← Вернуться на витрину</a>
+        </p>
+    </div>
+</section>

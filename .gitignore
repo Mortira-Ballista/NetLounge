@@ -1,0 +1,13 @@
+# Локальные артефакты сборки и окружения (вне проекта)
+.dotnet-home/
+.nuget-packages/
+
+# .NET
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+.vs/
+.idea/
+*.user

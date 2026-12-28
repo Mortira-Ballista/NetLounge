@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>NetLounge — промо 04</title>
+  <link rel="stylesheet" href="promo.css">
+</head>
+<body>
+<div class="scene">
+  <div class="edge"></div>
+
+  <div class="top">
+    <div class="brand"><span class="brand__dot"></span>NET<span class="brand__c">LOUNGE</span></div>
+    <div class="top__right">
+      <span class="top__api">CyberClubMenu<b>.Api</b></span>
+      <span class="top__num"><b>04</b>/05</span>
+    </div>
+  </div>
+
+  <div class="left">
+    <div class="eyebrow">REST API · Swagger</div>
+    <h1>Открытый <span class="c">API</span></h1>
+    <p class="lead">11 эндпоинтов для категорий, товаров и данных клуба. Документация Swagger собирается автоматически.</p>
+
+    <div class="features">
+      <div class="feature"><i>&#xf055;</i><span>CRUD-операции для категорий и товаров</span></div>
+      <div class="feature"><i>&#xf3ed;</i><span>JSON-ответы и ProblemDetails для ошибок</span></div>
+      <div class="feature"><i>&#xf03a;</i><span>Swagger UI и OpenAPI 3.0</span></div>
+    </div>
+
+    <div class="cta-row">
+      <span class="cta">Открыть Swagger <i>&#xf061;</i></span>
+    </div>
+  </div>
+
+  <div class="rightcol">
+    <div class="browser">
+      <div class="browser__bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="browser__url"><i>&#xf0ac;</i>localhost:5131/swagger</div>
+      </div>
+      <img src="img/swagger.png" alt="Swagger UI NetLounge">
+    </div>
+
+    <div class="code">
+      <div class="code__bar">
+        <i>&#xf120;</i> curl · /api/products/15
+        <span class="ok"><i>&#xf058;</i> 200 OK</span>
+      </div>
+      <div class="code__body"><span class="cmd">$ curl http://localhost:5131/api/products/15</span>
+{
+  <span class="key">"id"</span>: <span class="num">15</span>,
+  <span class="key">"name"</span>: <span class="str">"Standard зал 1 час"</span>,
+  <span class="key">"price"</span>: <span class="num">110.0</span>,
+  <span class="key">"categoryName"</span>: <span class="str">"Игровые пакеты"</span>
+}</div>
+    </div>
+  </div>
+
+  <div class="foot"><b>ASP.NET&nbsp;Core&nbsp;10</b><span class="sep">·</span>EF&nbsp;Core<span class="sep">·</span>SQLite<span class="sep">·</span>REST&nbsp;API</div>
+</div>
+</body>
+</html>

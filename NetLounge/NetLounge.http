@@ -1,0 +1,6 @@
+@NetLounge_HostAddress = http://localhost:5017
+
+GET {{NetLounge_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

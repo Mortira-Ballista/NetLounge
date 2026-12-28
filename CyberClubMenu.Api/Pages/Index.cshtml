@@ -1,0 +1,127 @@
+@page
+@model CyberClubMenu.Api.Pages.IndexModel
+@{
+    ViewData["Title"] = "Меню и витрина";
+}
+
+<section id="top" class="hero">
+    <div class="hero__inner">
+        <div class="hero__eyebrow">Компьютерный клуб · Озёры</div>
+        <h1 class="hero__title">Net<span class="accent">Lounge</span></h1>
+        <p class="hero__tagline">@Model.Club.Tagline</p>
+        <p class="hero__meta">@Model.Club.Address · @Model.Club.Schedule · @Model.Club.Phone</p>
+        <div class="hero__actions">
+            <a class="btn btn--primary" href="#menu">Смотреть меню</a>
+            <a class="btn" href="@Model.Club.SocialLink" target="_blank" rel="noopener">Мы ВКонтакте</a>
+        </div>
+    </div>
+</section>
+
+<section id="highlights" class="highlights">
+    <div class="container">
+        <div class="highlights__grid">
+            <div class="stat">
+                <span class="stat__value">@Model.Club.Schedule</span>
+                <span class="stat__label">Часы работы</span>
+            </div>
+            <div class="stat">
+                <span class="stat__value">@Model.StandardPriceText</span>
+                <span class="stat__label">Standard зал · за час</span>
+            </div>
+            <div class="stat">
+                <span class="stat__value">@Model.VipPriceText</span>
+                <span class="stat__label">VIP зал · за час</span>
+            </div>
+            <div class="stat">
+                <span class="stat__value">@Model.NightPriceText</span>
+                <span class="stat__label">Ночной час VIP · 17:00–10:00</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="menu" class="section">
+    <div class="container">
+        <div class="section__head">
+            <span class="section__label">Ассортимент</span>
+            <h2>Меню и витрина</h2>
+        </div>
+
+        <nav class="chips" aria-label="Категории товаров">
+            <a class="chip @(Model.CategoryId is null ? "chip--active" : "")" href="/">Все товары</a>
+            @foreach (var category in Model.Categories)
+            {
+                <a class="chip @(Model.CategoryId == category.Id ? "chip--active" : "")"
+                   href="/?categoryId=@category.Id">
+                    @category.Name <span class="chip__count">@category.ProductsCount</span>
+                </a>
+            }
+        </nav>
+
+        @if (Model.Products.Count == 0)
+        {
+            <p class="empty">Товаров пока нет.</p>
+        }
+        else
+        {
+            <div class="grid">
+                @foreach (var product in Model.Products)
+                {
+                    <a class="card" href="#contacts" title="Заказать или забронировать">
+                        <div class="card__category">@product.CategoryName</div>
+                        <h3 class="card__name">@product.Name</h3>
+                        <p class="card__desc">@product.Description</p>
+                        <div class="card__price">@product.Price.ToString("0.##") ₽</div>
+                    </a>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<section id="about" class="section about">
+    <div class="container">
+        <div class="about__grid">
+            <div class="about__text">
+                <span class="section__label">О клубе</span>
+                <h2>Играй на мощном железе</h2>
+                <p>@Model.Club.Description</p>
+
+                <div class="hardware">
+                    <div class="hardware__item">
+                        <span class="hardware__hall">Standard зал</span>
+                        <p>@Model.Club.HardwareStandard</p>
+                    </div>
+                    <div class="hardware__item">
+                        <span class="hardware__hall">VIP зал</span>
+                        <p>@Model.Club.HardwareVip</p>
+                    </div>
+                </div>
+
+                <ul class="pay-list" aria-label="Способы оплаты">
+                    @foreach (var method in Model.Club.PaymentMethods)
+                    {
+                        <li>@method</li>
+                    }
+                </ul>
+            </div>
+
+            <div id="contacts" class="contacts">
+                <span class="section__label">Контакты</span>
+                <dl>
+                    <dt>Адрес</dt>
+                    <dd>@Model.Club.Address, @Model.Club.City</dd>
+                    <dt>Часы</dt>
+                    <dd>@Model.Club.Schedule</dd>
+                    <dt>Телефон</dt>
+                    <dd><a href="tel:@Model.Club.Phone">@Model.Club.Phone</a></dd>
+                    <dt>Соцсети</dt>
+                    <dd><a href="@Model.Club.SocialLink" target="_blank" rel="noopener">ВКонтакте</a></dd>
+                </dl>
+                <div class="contacts__actions">
+                    <a class="btn" href="@Model.Club.MapUrl" target="_blank" rel="noopener">Открыть на карте</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
